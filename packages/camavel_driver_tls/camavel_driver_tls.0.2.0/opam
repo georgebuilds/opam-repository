@@ -1,0 +1,59 @@
+opam-version: "2.0"
+synopsis:
+  "Optional isolated pure-OCaml OCaml-TLS HTTPS server and client overlay for Camavel"
+description:
+  "An MIT-licensed, Laravel-inspired full-stack web framework for OCaml (pure-OCaml TLS 1.3 and TLS 1.2 Eio HTTPS listener with SNI, atomic SIGHUP certificate hot-reload, HTTP 308 redirect, X.509 preflight checks, and outbound ca-certs/tls-eio HTTPS client wrapper)."
+maintainer: ["opensource@georgebuilds.com"]
+authors: ["George Fernandez and contributors"]
+license: "MIT"
+tags: ["web" "tls" "https" "eio"]
+homepage: "https://georgebuilds.github.io/camavel/"
+doc: "https://georgebuilds.github.io/camavel/"
+bug-reports: "https://github.com/georgebuilds/camavel/issues"
+depends: [
+  "ocaml" {>= "5.5.0"}
+  "dune" {>= "3.25"}
+  "camavel" {= version}
+  "camavel_http" {= version}
+  "eio" {>= "1.6"}
+  "cstruct" {>= "6.2.0"}
+  "tls" {>= "2.0.0"}
+  "tls-eio" {>= "2.0.0"}
+  "x509" {>= "1.0.0"}
+  "ca-certs" {>= "1.0.0"}
+  "domain-name" {>= "0.4.0"}
+  "ipaddr" {>= "5.6.0"}
+  "uri" {>= "4.4.0"}
+  "eqaf" {>= "0.9"}
+  "mirage-crypto-rng" {>= "2.0.0"}
+  "ptime" {>= "1.2.0"}
+  "logs" {>= "0.7.0"}
+  "eio_main" {with-test & >= "1.6"}
+  "mirage-crypto-pk" {with-test & >= "2.0.0"}
+  "alcotest" {with-test & >= "1.8.0"}
+  "odoc" {with-doc & >= "3.0.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/georgebuilds/camavel.git"
+x-maintenance-intent: ["(latest)"]
+available: os != "win32"
+url {
+  src: "https://github.com/georgebuilds/camavel/releases/download/v0.2.0/camavel_driver_tls-0.2.0.tar.gz"
+  checksum: [
+    "sha256=7b1744ef2c6948af850b402485f548a42dd1c74759299dc9350f4a360621ddf5"
+    "sha512=5fd7cf3124e65863f5bc2ae5caba1c7a1c4b374185bf789139a59aaa42f9e7a15a97722f7f8b6992ac10486c75eed16492211eb753da7547aa4423d730598a9d"
+  ]
+}

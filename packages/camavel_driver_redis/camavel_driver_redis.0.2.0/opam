@@ -1,0 +1,56 @@
+opam-version: "2.0"
+synopsis:
+  "Optional isolated pure-OCaml Eio RESP3 Redis and Valkey driver for Camavel"
+description:
+  "An MIT-licensed, Laravel-inspired full-stack web framework for OCaml (pure-OCaml Eio RESP3 Redis 7+ and Valkey 8+ cache, session, sliding-window rate-limit, realtime pub/sub broker, and worker wakeup drivers)."
+maintainer: ["opensource@georgebuilds.com"]
+authors: ["George Fernandez and contributors"]
+license: "MIT"
+tags: ["web" "redis" "valkey" "resp3" "eio"]
+homepage: "https://georgebuilds.github.io/camavel/"
+doc: "https://georgebuilds.github.io/camavel/"
+bug-reports: "https://github.com/georgebuilds/camavel/issues"
+depends: [
+  "ocaml" {>= "5.5.0"}
+  "dune" {>= "3.25"}
+  "camavel" {= version}
+  "camavel_http" {= version}
+  "camavel_db" {= version}
+  "camavel_shared" {= version}
+  "eio" {>= "1.6"}
+  "cstruct" {>= "6.2.0"}
+  "digestif" {>= "1.2.0"}
+  "eqaf" {>= "0.9"}
+  "ptime" {>= "1.2.0"}
+  "uri" {>= "4.4.0"}
+  "yojson" {>= "2.2.0"}
+  "caqti" {with-test & >= "2.2.0"}
+  "eio_main" {with-test & >= "1.6"}
+  "alcotest" {with-test & >= "1.8.0"}
+  "qcheck-core" {with-test & >= "0.27"}
+  "odoc" {with-doc & >= "3.0.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/georgebuilds/camavel.git"
+x-maintenance-intent: ["(latest)"]
+available: os != "win32"
+url {
+  src: "https://github.com/georgebuilds/camavel/releases/download/v0.2.0/camavel_driver_redis-0.2.0.tar.gz"
+  checksum: [
+    "sha256=f3b4e47318fd643e920c46bde210c9dcb0ec33604da1287004add36fe0b99dbe"
+    "sha512=593ed899e4196015997ef6d45550d91d4c037cfa7e33e5d7588641c4e1d2660533cf8d9948851bf6bacd6006bdd8943be3045301b8009b18ab87236cd9afd301"
+  ]
+}
